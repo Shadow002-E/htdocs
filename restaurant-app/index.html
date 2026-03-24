@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commande Restaurant</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Contenu Principal -->
+    <main class="app-main">
+        <section id="categories-section">
+            <h2>Notre Menu</h2>
+            <div id="categories-container" class="categories-grid">
+                <!-- Les catégories seront injectées ici par JavaScript -->
+                <p class="loading-text">Chargement des catégories...</p>
+            </div>
+        </section>
+
+        <!-- Section pour les produits qui sera implémentée à l'étape 3 -->
+        <section id="produits-section" style="display: none;">
+            <div class="section-header">
+                <button id="btn-retour-categories" class="btn-retour">← Retour</button>
+                <h2 id="titre-categorie">Catégorie</h2>
+            </div>
+            <div id="produits-container" class="produits-grid">
+                <!-- Les produits seront injectés ici -->
+            </div>
+        </section>
+
+        <!-- Section pour le détail d'un produit (Étape 4) -->
+        <section id="details-section" style="display: none;">
+            <div class="section-header">
+                <button id="btn-retour-produits" class="btn-retour">← Retour</button>
+                <h2>Détails</h2>
+            </div>
+            <div id="details-container">
+                <!-- Le détail du produit avec ses options sera injecté ici -->
+            </div>
+        </section>
+
+        <!-- Section Panier (Étape 5) -->
+        <section id="panier-section" style="display: none;">
+            <div class="section-header">
+                <h2>Votre Panier</h2>
+            </div>
+            <div id="panier-container">
+                <!-- Le contenu du panier sera injecté ici -->
+            </div>
+            
+            <div id="panier-vide-msg" style="display: none;" class="empty-message">
+                <div class="cart-empty-icon">🛒</div>
+                <p>Votre panier est vide pour le moment.</p>
+                <button id="btn-continuer-achats" class="btn-secondaire mt-20">Continuer mes achats</button>
+            </div>
+            
+            <div id="panier-resume" style="display: none;" class="panier-resume-card">
+                <div class="resume-row">
+                    <span>Sous-total</span>
+                    <span id="panier-sous-total">0,00 €</span>
+                </div>
+                <div class="resume-row total">
+                    <span>Total</span>
+                    <span id="panier-total">0,00 €</span>
+                </div>
+                
+                <div class="table-input-container">
+                    <label for="num-table">Numéro de table *</label>
+                    <input type="number" id="num-table" min="1" max="50" placeholder="Ex: 12" required>
+                </div>
+                
+                <button id="btn-valider-commande" class="btn-primaire mt-20">Passer la commande</button>
+            </div>
+        </section>
+        <!-- Section Suivi de Commande (Étape 7) -->
+        <section id="suivi-section" style="display: none;">
+            <div class="section-header">
+                <h2>Suivi de Commande</h2>
+            </div>
+            
+            <div id="suivi-container" class="suivi-card">
+                <!-- Les informations de suivi seront injectées ici par JS -->
+                <div class="loading-container">
+                    <p>Recherche de votre commande en cours...</p>
+                </div>
+            </div>
+            
+            <div id="suivi-not-found" style="display: none;" class="empty-message">
+                <div class="cart-empty-icon">🔍</div>
+                <p>Vous n'avez aucune commande en cours.</p>
+                <button id="btn-nouvelle-commande" class="btn-secondaire mt-20">Nouvelle Commande</button>
+            </div>
+        </section>
+        
+        <!-- Conteneur pour les notifications (toast) -->
+        <div id="toast-container"></div>
+    </main>
+
+    <!-- Barre de Navigation Basse -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" id="nav-accueil">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Accueil</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-panier">
+            <span class="nav-icon">🛒</span>
+            <span class="nav-text">Panier</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-suivi">
+            <span class="nav-icon">📍</span>
+            <span class="nav-text">Suivi</span>
+        </a>
+    </nav>
+  </body>
+</html>
